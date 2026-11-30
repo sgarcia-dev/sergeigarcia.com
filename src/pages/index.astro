@@ -77,12 +77,10 @@ const jsonLd = [
       </div>
       <div class="band-cobalt hero-aside px-sm py-lg lg:col-span-5 lg:px-lg lg:py-xl">
         <div class="hero-creds">
-          <div>
-            <p class="font-title text-xl">Designer by eye, teacher by habit, engineer by trade.</p>
-            <p class="mt-sm text-base font-medium">Software Engineer · 13+ years</p>
-            <p class="label mt-xs">Based in {SITE.location}</p>
-          </div>
+          <p class="font-title text-xl">Designer by eye, teacher by habit, engineer by trade.</p>
           <ToptalBadge variant="white" />
+          <p class="creds-full mt-sm text-base font-medium">Software Engineer · 13+ years</p>
+          <p class="creds-full label mt-xs">Based in {SITE.location}</p>
         </div>
         <p class="mt-md max-w-prose text-lg">
           I build fast, accessible websites and the tools that help teams ship them. I care how things look and feel, I love
@@ -245,12 +243,16 @@ const jsonLd = [
   .hero-aside {
     border-top: var(--rule-thick) solid var(--color-black);
   }
-  /* Credentials on the left, the Toptal seal on the right. */
+  /* The Toptal seal shares a row with the tagline only; the lines under it run full width so
+     "Software Engineer · 13+ years" does not wrap on phones. */
   .hero-creds {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--spacing-sm);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    column-gap: var(--spacing-sm);
+  }
+  .creds-full {
+    grid-column: 1 / -1;
   }
   @media (min-width: 64rem) {
     .hero-aside {
