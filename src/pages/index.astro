@@ -8,6 +8,7 @@ import Testimonials from "../components/Testimonials.astro";
 import { RECOMMENDATIONS_URL } from "../lib/testimonials";
 import { Picture } from "astro:assets";
 import { SITE, WRITING_BAND, ABOUT_BAND } from "../lib/site";
+import ToptalBadge from "../components/ToptalBadge.astro";
 import headshot from "../assets/about/headshot.jpg";
 import { PERSON, PERSON_ID } from "../lib/seo";
 import { getWork, getProjects, getPosts, getAllPosts } from "../lib/content";
@@ -75,9 +76,14 @@ const jsonLd = [
         </h1>
       </div>
       <div class="band-cobalt hero-aside px-sm py-lg lg:col-span-5 lg:px-lg lg:py-xl">
-        <p class="font-title text-xl">Designer by eye, teacher by habit, engineer by trade.</p>
-        <p class="mt-sm text-base font-medium">Software Engineer · 13+ years</p>
-        <p class="label mt-xs">Based in {SITE.location}</p>
+        <div class="hero-creds">
+          <div>
+            <p class="font-title text-xl">Designer by eye, teacher by habit, engineer by trade.</p>
+            <p class="mt-sm text-base font-medium">Software Engineer · 13+ years</p>
+            <p class="label mt-xs">Based in {SITE.location}</p>
+          </div>
+          <ToptalBadge variant="white" />
+        </div>
         <p class="mt-md max-w-prose text-lg">
           I build fast, accessible websites and the tools that help teams ship them. I care how things look and feel, I love
           helping people get unstuck, and lately I'm exploring how far AI can take all of that.
@@ -238,6 +244,13 @@ const jsonLd = [
   }
   .hero-aside {
     border-top: var(--rule-thick) solid var(--color-black);
+  }
+  /* Credentials on the left, the Toptal seal on the right. */
+  .hero-creds {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
   }
   @media (min-width: 64rem) {
     .hero-aside {

@@ -1,0 +1,30 @@
+---
+// Toptal "Top 3% talent" badge. Markup is Toptal's, verbatim (they find it on the page to validate
+// it), except the badge's <h3> is a <p> so it does not break the heading order. Blue goes on the
+// yellow band, white on the cobalt band. The badge is 212px wide; CSS zoom shrinks it and keeps
+// the layout box honest.
+import blue from "./toptal/blue.html?raw";
+import white from "./toptal/white.html?raw";
+
+interface Props {
+  variant: "blue" | "white";
+}
+const { variant } = Astro.props;
+const html = (variant === "blue" ? blue : white).replace("<h3 class=b>", "<p class=b>").replace("</h3>", "</p>");
+---
+
+<div class="toptal-badge" set:html={html} />
+
+<style>
+  .toptal-badge {
+    zoom: 0.4;
+    width: 212px;
+    flex: none;
+    line-height: 1;
+  }
+  @media (min-width: 48rem) {
+    .toptal-badge {
+      zoom: 0.55;
+    }
+  }
+</style>
